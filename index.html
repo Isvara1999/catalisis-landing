@@ -4,9 +4,26 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+    />
+    <script>
+      // Aplica el tema antes del primer render para evitar el destello claro/oscuro.
+      try {
+        var t = localStorage.getItem('theme');
+        var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('theme-dark');
+      } catch (e) {}
+    </script>
     <title>Catálisis – Agencia de Crecimiento &amp; Innovación</title>
     <meta name="description" content="Aceleramos el crecimiento de marcas con estrategia, contenido, automatización y dashboards para decisiones simples." />
+    <link rel="canonical" href="https://catalisis.netlify.app/" />
+    <meta name="theme-color" content="#4B13EF" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
     <meta property="og:title" content="Catálisis – Agencia de Crecimiento &amp; Innovación" />
     <meta property="og:description" content="Estrategia, contenido, automatización y dashboards para marcas con propósito." />
     <meta property="og:url" content="https://catalisis.netlify.app/" />
