@@ -4,6 +4,8 @@ Landing page de **Catálisis**, agencia de crecimiento e innovación para marcas
 
 **Sitio:** https://catalisis.netlify.app/
 
+![Captura de la landing](docs/captura.png)
+
 ## Stack
 
 React 19 · TypeScript · Vite · Tailwind CSS 4 · Motion (animaciones)
