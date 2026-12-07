@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+@theme {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-brand: #4B13EF;
+  --color-brand-light: #7A5CFF;
+  --color-brand-soft: #FAF2FC;
+  --color-ink: #000000;
+  --color-paper: #FFFFFF;
+  --color-paper-soft: rgba(250, 242, 252, 0.85);
+  --color-bg: #FAF2FC;
+  --color-muted: #64748B;
+  --color-secondary: #475569;
+  
+  --shadow-sm: 0 1px 2px 0 rgba(15, 17, 21, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(15, 17, 21, 0.1), 0 2px 4px -1px rgba(15, 17, 21, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(15, 17, 21, 0.1), 0 4px 6px -2px rgba(15, 17, 21, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(15, 17, 21, 0.1), 0 10px 10px -5px rgba(15, 17, 21, 0.04);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-bg text-ink font-sans selection:bg-brand/20 selection:text-brand;
+  }
+}
+
+@layer components {
+  .heading-primary {
+    @apply font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.1];
+  }
+  .heading-secondary {
+    @apply font-bold text-2xl sm:text-3xl tracking-tight;
+  }
+  .text-body {
+    @apply font-medium text-base sm:text-lg leading-relaxed;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white rounded-full transition-all duration-300 ease-out bg-brand hover:brightness-110 hover:-translate-y-0.5 active:translate-y-0;
+    box-shadow: 0 10px 25px -5px rgba(75, 19, 239, 0.4);
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-8 py-4 rounded-full border-2 border-brand/20 text-brand bg-paper/50 backdrop-blur-sm transition-all duration-300 ease-out hover:border-brand hover:bg-brand/5 hover:-translate-y-0.5;
+  }
+
+  .service-card {
+    @apply bg-paper border border-brand/5 rounded-3xl p-8 shadow-md transition-all duration-500 ease-out hover:shadow-xl hover:-translate-y-1;
+  }
+
+  .surface {
+    @apply bg-paper border border-brand/10 rounded-[32px] shadow-lg;
+  }
+  .surface-soft {
+    @apply bg-paper-soft border border-brand/5 backdrop-blur-md rounded-2xl;
+  }
+}
+
+.theme-dark {
+  --color-bg: #000000;
+  --color-ink: #FFFFFF;
+  --color-paper: #0A0A0A;
+  --color-paper-soft: #121212;
+  --color-muted: #A1A1AA;
+  --color-secondary: #D1D5DB;
+  --color-brand-soft: rgba(122, 92, 255, 0.15);
+  
+  --shadow-lg: 0 12px 35px rgba(0, 0, 0, 0.8);
+  --shadow-xl: 0 18px 45px rgba(0, 0, 0, 0.9);
+}
