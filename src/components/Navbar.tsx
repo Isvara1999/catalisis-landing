@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { m, AnimatePresence } from 'motion/react';
 import { CaretDown, List, X, Sun, Moon } from '@phosphor-icons/react';
 import { LINKS, NAV_LINKS, PILLAR_LINKS } from '../data/links';
 
@@ -15,12 +15,12 @@ function ThemeToggle({ isDark, onToggle }: { isDark: boolean; onToggle: () => vo
       aria-label={isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
       className="w-14 h-8 bg-[#DBDBDB] dark:bg-white/10 border border-black/12 rounded-full backdrop-blur-[8px] saturate-[140%] shadow-md relative flex items-center justify-center cursor-pointer transition-colors"
     >
-      <motion.span
+      <m.span
         animate={{ left: isDark ? 'calc(100% - 28px)' : '4px' }}
         className="absolute top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white dark:bg-brand-light shadow-sm flex items-center justify-center"
       >
         {isDark ? <Moon className="w-3.5 h-3.5 text-white" /> : <Sun className="w-3.5 h-3.5 text-[#FF9100]" />}
-      </motion.span>
+      </m.span>
     </button>
   );
 }
@@ -40,6 +40,8 @@ export default function Navbar({ isDark, onToggleTheme }: NavbarProps) {
             <img
               src="/logotipo.svg"
               alt="Catalisis"
+              width={123}
+              height={32}
               className={`h-8 object-contain transition-all ${isDark ? 'brightness-0 invert' : ''}`}
             />
           </a>
@@ -86,7 +88,7 @@ export default function Navbar({ isDark, onToggleTheme }: NavbarProps) {
 
       <AnimatePresence>
         {isMenuOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
@@ -112,7 +114,7 @@ export default function Navbar({ isDark, onToggleTheme }: NavbarProps) {
                 Hablemos
               </a>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

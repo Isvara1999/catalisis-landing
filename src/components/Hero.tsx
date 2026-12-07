@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import type { CSSProperties } from 'react';
 import { RocketLaunch } from '@phosphor-icons/react';
 import { LINKS } from '../data/links';
 import { HERO_STATS } from '../data/content';
@@ -10,11 +10,9 @@ const CURVES = [
   'M20,400 C200,350 320,310 520,280 660,260 730,230 780,210',
 ];
 
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 20 },
-  animate: { opacity: 1, y: 0 },
-  transition: { delay },
-});
+// La entrada del hero usa animaciones CSS (ver .fade-up en index.css): arrancan en el primer
+// pintado, sin esperar a que cargue ni se hidrate el JavaScript, y mejoran FCP y LCP.
+const delay = (seconds: number): CSSProperties => ({ ['--delay' as string]: `${seconds}s` });
 
 export default function Hero() {
   return (
@@ -25,31 +23,31 @@ export default function Hero() {
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto text-center md:text-left">
-        <motion.div {...fadeUp()} className="flex flex-wrap justify-center md:justify-start gap-3 mb-8">
+        <div className="fade-up flex flex-wrap justify-center md:justify-start gap-3 mb-8" style={delay(0)}>
           <Pill>GROWTH STUDIO PARA MARCAS CON PROPÓSITO</Pill>
-        </motion.div>
+        </div>
 
-        <motion.h1 {...fadeUp(0.1)} className="heading-primary mb-8 text-ink">
+        <h1 className="fade-up heading-primary mb-8 text-ink" style={delay(0.1)}>
           Escalamos tu impacto. <span className="text-brand">Innovación y Growth</span> para negocios que transforman.
-        </motion.h1>
+        </h1>
 
-        <motion.p {...fadeUp(0.2)} className="text-body text-muted max-w-2xl mb-12 mx-auto md:mx-0">
+        <p className="fade-up text-body text-muted max-w-2xl mb-12 mx-auto md:mx-0" style={delay(0.2)}>
           Somos el partner estratégico que tu negocio necesita. Diseñamos ecosistemas de marketing digital (Growth), embudos de conversión y plataformas web orientadas a la rentabilidad, la sostenibilidad y el crecimiento a largo plazo.
-        </motion.p>
+        </p>
 
-        <motion.div {...fadeUp(0.3)} className="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-6">
+        <div className="fade-up flex flex-col sm:flex-row items-center justify-center md:justify-start gap-6" style={delay(0.3)}>
           <a href={LINKS.whatsappHero} target="_blank" rel="noopener" className="btn-primary w-full sm:w-auto group">
             Agendar Sesión de Diagnóstico
             <RocketLaunch className="ml-2 w-5 h-5 group-hover:rotate-12 transition-transform" />
           </a>
           <a href="#results" className="btn-outline w-full sm:w-auto">Ver Casos de Éxito</a>
-        </motion.div>
+        </div>
 
-        <motion.div {...fadeUp(0.4)} className="flex flex-wrap justify-center md:justify-start gap-3 mt-8">
+        <div className="fade-up flex flex-wrap justify-center md:justify-start gap-3 mt-8" style={delay(0.4)}>
           {HERO_STATS.map((s) => (
             <Pill key={s}>{s}</Pill>
           ))}
-        </motion.div>
+        </div>
       </div>
 
       <div className="absolute -right-[5%] bottom-0 w-[min(45vw,580px)] pointer-events-none opacity-40 hidden lg:block" aria-hidden="true">
@@ -62,13 +60,7 @@ export default function Hero() {
           </defs>
           <g stroke="url(#violetGrad)" strokeWidth="1.5" fill="none">
             {CURVES.map((d, i) => (
-              <motion.path
-                key={d}
-                d={d}
-                initial={{ pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ duration: 10, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut', delay: i * -2 }}
-              />
+              <path key={d} d={d} pathLength={1} className="hero-curve" style={delay(i * -2)} />
             ))}
           </g>
         </svg>

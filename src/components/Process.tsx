@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { PROCESS_STEPS } from '../data/content';
 import { SectionBadge } from './ui';
 
@@ -21,7 +21,7 @@ export default function Process() {
         <div className="max-w-7xl mx-auto relative">
           <div className="hidden lg:block absolute top-24 left-[10%] right-[10%] h-0.5 z-0" aria-hidden="true">
             <svg className="w-full h-full overflow-visible">
-              <motion.path
+              <m.path
                 d="M 0 0 L 1000 0"
                 fill="none"
                 stroke="currentColor"
@@ -38,7 +38,7 @@ export default function Process() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8 relative z-10">
             {PROCESS_STEPS.map((item, i) => (
-              <motion.div
+              <m.div
                 key={item.step}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -48,11 +48,8 @@ export default function Process() {
               >
                 <div className="surface-soft p-8 rounded-[32px] shadow-lg border border-brand/5 hover:border-brand/20 transition-all duration-500 h-full flex flex-col items-center text-center group-hover:-translate-y-2 group-hover:shadow-2xl">
                   <div className="relative mb-6">
-                    <motion.div
-                      animate={{ scale: [1, 1.1, 1] }}
-                      transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                      className="absolute inset-0 bg-brand/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity"
-                    />
+                    {/* El resplandor solo anima al pasar el cursor, en CSS: antes pulsaba siempre con JavaScript. */}
+                    <div className="absolute inset-0 bg-brand/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 group-hover:animate-pulse transition-opacity" />
                     <div className="w-16 h-16 bg-brand text-white rounded-2xl flex items-center justify-center relative z-10 shadow-xl transform group-hover:rotate-6 transition-transform duration-500">
                       <item.icon className="w-8 h-8" />
                     </div>
@@ -64,7 +61,7 @@ export default function Process() {
                   <h3 className="font-bold text-xl mb-3 text-ink group-hover:text-brand transition-colors">{item.title}</h3>
                   <p className="text-sm text-muted dark:text-zinc-400 leading-relaxed">{item.desc}</p>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { MotionConfig } from 'motion/react';
+import { LazyMotion, MotionConfig } from 'motion/react';
 import { IconContext } from '@phosphor-icons/react';
 import { useTheme } from './hooks/useTheme';
 import Navbar from './components/Navbar';
@@ -16,7 +16,9 @@ export default function App() {
   const { isDark, toggleTheme } = useTheme();
 
   return (
-    // reducedMotion="user": respeta la preferencia "reducir movimiento" del sistema.
+    // LazyMotion descarga las funciones de animación después del primer render (el bundle inicial
+    // pesa menos). reducedMotion="user" respeta la preferencia "reducir movimiento" del sistema.
+    <LazyMotion features={() => import('./motionFeatures').then((mod) => mod.default)} strict>
     <MotionConfig reducedMotion="user">
       <IconContext.Provider value={{ weight: 'thin' }}>
         <div className="min-h-screen transition-colors duration-300">
@@ -41,5 +43,6 @@ export default function App() {
         </div>
       </IconContext.Provider>
     </MotionConfig>
+    </LazyMotion>
   );
 }

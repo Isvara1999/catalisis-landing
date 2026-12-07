@@ -14,14 +14,18 @@ export default function Team() {
           </div>
           <div className="flex flex-col md:flex-row gap-10 items-center">
             <div className="w-56 h-56 rounded-2xl overflow-hidden border-4 border-brand shadow-xl flex-shrink-0 transition-transform duration-500">
-              <img
-                src="/isvara.jpg"
-                alt="Isvara Rojas Romero"
-                width={224}
-                height={224}
-                loading="lazy"
-                className="w-full h-full object-cover"
-              />
+              <picture>
+                <source type="image/webp" srcSet="/isvara.webp" />
+                <img
+                  src="/isvara.jpg"
+                  alt="Isvara Rojas Romero"
+                  width={224}
+                  height={224}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover"
+                />
+              </picture>
             </div>
             <div className="text-muted text-body">
               <h3 className="heading-secondary text-brand dark:text-brand-light mb-1">Isvara Rojas Romero</h3>

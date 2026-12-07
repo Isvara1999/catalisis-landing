@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { SERVICES } from '../data/content';
 import { SectionBadge } from './ui';
 
@@ -15,7 +15,7 @@ export default function Services() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {SERVICES.map((s, i) => (
-            <motion.div
+            <m.div
               key={s.title}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -28,7 +28,7 @@ export default function Services() {
               </div>
               <h3 className="heading-secondary mb-4 group-hover:text-brand transition-colors">{s.title}</h3>
               <p className="text-muted text-sm leading-relaxed">{s.desc}</p>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>
