@@ -61,10 +61,9 @@ export default function App() {
         <div className="flex items-center justify-between gap-4">
           <a href="#home" className="flex items-center gap-2">
             <img
-              src="https://tawaapukuntur.com/wp-content/uploads/2025/10/logotipo-cropped.svg"
+              src="/logotipo.svg"
               alt="Catalisis"
               className={`h-8 object-contain transition-all ${isDark ? 'brightness-0 invert' : ''}`}
-              referrerPolicy="no-referrer"
             />
           </a>
 
@@ -88,6 +87,7 @@ export default function App() {
 
             <button
               onClick={toggleTheme}
+              aria-label={isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
               className="w-14 h-8 bg-[#DBDBDB] dark:bg-white/10 border border-black/12 rounded-full backdrop-blur-[8px] saturate-[140%] shadow-md relative flex items-center justify-center cursor-pointer transition-colors"
             >
               <motion.span
@@ -103,6 +103,7 @@ export default function App() {
           <div className="md:hidden flex items-center gap-2">
             <button
               onClick={toggleTheme}
+              aria-label={isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
               className="w-14 h-8 bg-[#DBDBDB] dark:bg-white/10 border border-black/12 rounded-full backdrop-blur-[8px] saturate-[140%] shadow-md relative flex items-center justify-center cursor-pointer transition-colors"
             >
               <motion.span
@@ -114,6 +115,8 @@ export default function App() {
             </button>
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label={isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+              aria-expanded={isMenuOpen}
               className="p-2 rounded-xl hover:bg-black/5"
             >
               {isMenuOpen ? <X className="w-6 h-6" /> : <List className="w-6 h-6" />}
@@ -263,7 +266,7 @@ export default function App() {
                       <item.icon className="w-6 h-6 text-brand" />
                     </div>
                     <div>
-                      <h4 className="font-bold text-ink mb-1">{item.title}</h4>
+                      <h3 className="font-bold text-ink mb-1">{item.title}</h3>
                       <p className="text-muted text-sm leading-relaxed">{item.desc}</p>
                     </div>
                   </div>
@@ -278,10 +281,10 @@ export default function App() {
             >
               <div className="absolute inset-0 bg-brand/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10" />
               <img
-                src="https://images.pexels.com/photos/17483868/pexels-photo-17483868.jpeg"
+                src="/filosofia.jpg"
                 alt="AI Strategy & Innovation"
+                loading="lazy"
                 className="w-full h-full object-cover rounded-[32px] transition-transform duration-700 group-hover:scale-105"
-                referrerPolicy="no-referrer"
               />
             </motion.div>
           </div>
