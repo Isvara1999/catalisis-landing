@@ -486,13 +486,11 @@ export default function App() {
               <div className="flex flex-col md:flex-row gap-10 items-center">
                 <div className="w-56 h-56 rounded-2xl overflow-hidden border-4 border-brand shadow-xl flex-shrink-0 transition-transform duration-500">
                   <img
-                    src="https://media.licdn.com/dms/image/v2/D4E03AQHf3DdEeNbV4Q/profile-displayphoto-scale_400_400/B4EZw.f.H4H8Ag-/0/1770575096387?e=1777507200&v=beta&t=4mlFFlns-8If53Yw2Ym11JiAsrCTGg1825ZqjsAlcb0"
+                    src="/isvara.jpg"
                     alt="Isvara Rojas Romero"
+                    width={224}
+                    height={224}
                     className="w-full h-full object-cover"
-                    referrerPolicy="no-referrer"
-                    onError={(e) => {
-                      e.currentTarget.src = "https://picsum.photos/seed/isvara-ceo/400/600";
-                    }}
                   />
                 </div>
                 <div className="text-muted text-body">
