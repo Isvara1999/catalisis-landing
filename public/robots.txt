@@ -1,4 +1,15 @@
+# Rastreo abierto para todos los robots (buscadores y bots de entrenamiento incluidos).
 User-agent: *
+Allow: /
+
+# Agentes de IA que buscan o responden en tiempo real por encargo de una persona.
+# Se listan de forma explícita para dejar clara la intención: este sitio quiere ser encontrado y citado.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
 Allow: /
 
 Sitemap: https://catalisis.netlify.app/sitemap.xml

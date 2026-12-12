@@ -11,6 +11,8 @@
   
   --color-brand: #4B13EF;
   --color-brand-light: #7A5CFF;
+  /* Color de acento para TEXTO: la marca sobre claro; en oscuro se aclara para cumplir contraste 4.5:1. */
+  --color-accent: #4B13EF;
   --color-brand-soft: #FAF2FC;
   --color-ink: #000000;
   --color-paper: #FFFFFF;
@@ -32,7 +34,7 @@
     -moz-osx-font-smoothing: grayscale;
   }
   body {
-    @apply bg-bg text-ink font-sans selection:bg-brand/20 selection:text-brand;
+    @apply bg-bg text-ink font-sans selection:bg-brand/20 selection:text-accent;
   }
   :focus-visible {
     outline: 2px solid var(--color-brand);
@@ -61,7 +63,7 @@
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center px-8 py-4 rounded-full border-2 border-brand/20 text-brand bg-paper/50 backdrop-blur-sm transition-all duration-300 ease-out hover:border-brand hover:bg-brand/5 hover:-translate-y-0.5;
+    @apply inline-flex items-center justify-center px-8 py-4 rounded-full border-2 border-brand/20 text-accent bg-paper/50 backdrop-blur-sm transition-all duration-300 ease-out hover:border-brand hover:bg-brand/5 hover:-translate-y-0.5;
   }
 
   .service-card {
@@ -107,6 +109,7 @@
   --color-paper-soft: #121212;
   --color-muted: #A1A1AA;
   --color-secondary: #D1D5DB;
+  --color-accent: #9B86FF;
   --color-brand-soft: rgba(122, 92, 255, 0.15);
   
   --shadow-lg: 0 12px 35px rgba(0, 0, 0, 0.8);

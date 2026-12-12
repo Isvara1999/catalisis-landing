@@ -4,7 +4,7 @@ import { SectionBadge } from './ui';
 
 export default function Process() {
   return (
-    <section id="how" className="py-24 relative overflow-hidden">
+    <section id="how" aria-labelledby="how-title" className="py-24 relative overflow-hidden">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full opacity-[0.03] pointer-events-none">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,var(--color-brand)_0%,transparent_70%)]" />
       </div>
@@ -12,9 +12,9 @@ export default function Process() {
       <div className="container mx-auto px-6">
         <div className="text-center mb-20">
           <SectionBadge>Metodología</SectionBadge>
-          <h2 className="heading-primary mb-6">Nuestro Proceso Estratégico</h2>
+          <h2 id="how-title" className="heading-primary mb-6">Nuestro Proceso Estratégico</h2>
           <p className="text-center text-muted dark:text-zinc-400 max-w-3xl mx-auto text-body">
-            Mentalidad <span className="text-brand dark:text-brand-light font-bold">AI-First</span> para acelerar procesos y maximizar la eficiencia en cada etapa.
+            Mentalidad <span className="text-accent font-bold">AI-First</span> para acelerar procesos y maximizar la eficiencia en cada etapa.
           </p>
         </div>
 
@@ -27,7 +27,7 @@ export default function Process() {
                 stroke="currentColor"
                 strokeWidth="2"
                 strokeDasharray="8 8"
-                className="text-brand/30"
+                className="text-accent/30"
                 initial={{ pathLength: 0 }}
                 whileInView={{ pathLength: 1 }}
                 viewport={{ once: true }}
@@ -53,12 +53,12 @@ export default function Process() {
                     <div className="w-16 h-16 bg-brand text-white rounded-2xl flex items-center justify-center relative z-10 shadow-xl transform group-hover:rotate-6 transition-transform duration-500">
                       <item.icon className="w-8 h-8" />
                     </div>
-                    <div className="absolute -top-2 -right-2 w-8 h-8 bg-paper border-2 border-brand text-brand rounded-full flex items-center justify-center font-black text-xs shadow-md z-20">
+                    <div className="absolute -top-2 -right-2 w-8 h-8 bg-paper border-2 border-brand text-accent rounded-full flex items-center justify-center font-black text-xs shadow-md z-20">
                       {item.step}
                     </div>
                   </div>
 
-                  <h3 className="font-bold text-xl mb-3 text-ink group-hover:text-brand transition-colors">{item.title}</h3>
+                  <h3 className="font-bold text-xl mb-3 text-ink group-hover:text-accent transition-colors">{item.title}</h3>
                   <p className="text-sm text-muted dark:text-zinc-400 leading-relaxed">{item.desc}</p>
                 </div>
               </m.div>

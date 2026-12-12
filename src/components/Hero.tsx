@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { RocketLaunch } from '@phosphor-icons/react';
 import { LINKS } from '../data/links';
-import { HERO_STATS } from '../data/content';
+import { HERO_DESCRIPTION, HERO_STATS } from '../data/content';
 import { Pill } from './ui';
 
 const CURVES = [
@@ -16,7 +16,7 @@ const delay = (seconds: number): CSSProperties => ({ ['--delay' as string]: `${s
 
 export default function Hero() {
   return (
-    <header id="home" className="relative pt-40 pb-24 px-6 md:px-16 overflow-hidden">
+    <header id="home" aria-labelledby="hero-title" className="relative pt-40 pb-24 px-6 md:px-16 overflow-hidden">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10 opacity-30 pointer-events-none">
         <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-brand/20 blur-[120px] rounded-full" />
         <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-brand-light/20 blur-[120px] rounded-full" />
@@ -27,12 +27,12 @@ export default function Hero() {
           <Pill>GROWTH STUDIO PARA MARCAS CON PROPÓSITO</Pill>
         </div>
 
-        <h1 className="fade-up heading-primary mb-8 text-ink" style={delay(0.1)}>
-          Escalamos tu impacto. <span className="text-brand">Innovación y Growth</span> para negocios que transforman.
+        <h1 id="hero-title" className="fade-up heading-primary mb-8 text-ink" style={delay(0.1)}>
+          Escalamos tu impacto. <span className="text-accent">Innovación y Growth</span> para negocios que transforman.
         </h1>
 
         <p className="fade-up text-body text-muted max-w-2xl mb-12 mx-auto md:mx-0" style={delay(0.2)}>
-          Somos el partner estratégico que tu negocio necesita. Diseñamos ecosistemas de marketing digital (Growth), embudos de conversión y plataformas web orientadas a la rentabilidad, la sostenibilidad y el crecimiento a largo plazo.
+          {HERO_DESCRIPTION}
         </p>
 
         <div className="fade-up flex flex-col sm:flex-row items-center justify-center md:justify-start gap-6" style={delay(0.3)}>

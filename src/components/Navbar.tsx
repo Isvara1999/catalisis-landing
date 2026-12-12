@@ -34,7 +34,7 @@ export default function Navbar({ isDark, onToggleTheme }: NavbarProps) {
 
   return (
     <>
-      <nav className="fixed inset-x-0 top-4 z-[9999] w-[min(1180px,94vw)] mx-auto px-[18px] py-3 bg-paper-soft border border-black/12 rounded-[28px] backdrop-blur-[14px] saturate-[160%] shadow-lg">
+      <nav aria-label="Principal" className="fixed inset-x-0 top-4 z-[9999] w-[min(1180px,94vw)] mx-auto px-[18px] py-3 bg-paper-soft border border-black/12 rounded-[28px] backdrop-blur-[14px] saturate-[160%] shadow-lg">
         <div className="flex items-center justify-between gap-4">
           <a href="#home" className="flex items-center gap-2">
             <img

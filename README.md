@@ -33,13 +33,24 @@ src/
 ├── test/         # configuración de las pruebas
 ├── App.tsx       # composición de secciones
 ├── App.test.tsx  # pruebas de render, tema y enlaces
+├── seo.ts        # JSON-LD y llms-full.txt, generados desde src/data/
 ├── motionFeatures.ts # funciones de animación cargadas bajo demanda (LazyMotion)
 ├── entry-server.tsx  # render a HTML para el prerender
 ├── main.tsx      # entrada del navegador (hidrata el HTML prerenderizado)
 └── index.css     # tema y utilidades (Tailwind 4)
-scripts/prerender.mjs   # inserta el HTML renderizado en dist/index.html
+scripts/prerender.mjs   # inserta el HTML, el JSON-LD y genera llms-full.txt en dist/
 netlify.toml            # build, caché y cabeceras de seguridad
 ```
+
+## Calidad medida
+
+Lighthouse sobre el sitio publicado (móvil, ventana de incógnito, diciembre de 2026, medido por la autora):
+
+| Rendimiento | Mejores prácticas | SEO | Navegación agéntica |
+|---|---|---|---|
+| 99 | 100 | 100 | 3/3 |
+
+Accesibilidad dio 95 por el contraste del violeta de marca en modo oscuro; se corrigió con el token `--color-accent` y está pendiente de volver a medirse con Lighthouse. Una comprobación propia del contraste de todo el texto visible da 0 fallos en ambos temas.
 
 ## Decisiones de diseño
 
@@ -53,7 +64,14 @@ netlify.toml            # build, caché y cabeceras de seguridad
   - Las animaciones del hero son CSS puro y arrancan sin esperar al JavaScript; el resto usa `LazyMotion`, que descarga las funciones de animación (~14 kB comprimidos) después del primer render. El bundle inicial pesa ~102 kB comprimidos.
   - Sin animaciones infinitas en JavaScript: el resplandor del proceso anima solo al pasar el cursor, en CSS.
   - Para medir: ejecuta Lighthouse sobre el sitio publicado o sobre `npm run preview`, en una ventana de incógnito. Medirlo con `npm run dev` da resultados mucho peores porque ese servidor no minifica ni empaqueta.
-- **SEO y descubrimiento.** Metadatos Open Graph, `canonical`, `robots.txt`, `sitemap.xml`, datos estructurados JSON-LD (`Organization`, `Person`, `WebSite`) y un `llms.txt` con un resumen del sitio para lectores automáticos.
+- **Contraste en ambos temas.** El texto de acento usa el token `--color-accent`: el violeta de la marca en claro y una variante más clara en oscuro. Se comprobó el contraste de todo el texto visible en los dos temas (WCAG AA, 4.5:1; 3:1 para texto grande).
+- **SEO y descubrimiento.** Metadatos Open Graph, `canonical`, `robots.txt`, `sitemap.xml` y `meta robots` con vistas previas amplias.
+- **GEO (búsqueda con IA) y agentes.**
+  - JSON-LD generado en el build desde `src/data/content.ts` (`Organization` con un `Offer` por servicio, `Person`, `WebSite`, `WebPage`), así los datos para máquinas no se desincronizan del contenido visible. No incluye el correo.
+  - `llms.txt` (resumen) y `llms-full.txt` (contenido completo en Markdown, generado en el build). Aclaran que las cifras de resultados las reporta la propia agencia.
+  - `robots.txt` permite de forma explícita a los agentes de IA que buscan o responden en tiempo real (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User).
+  - Landmarks con nombre (`<nav aria-label>` y secciones con `aria-labelledby`), enlaces con texto descriptivo y HTML prerenderizado: el árbol de accesibilidad que lee un agente es el mismo que ve una persona con lector de pantalla.
+  - El build falla si el JSON-LD o `llms-full.txt` exponen un correo electrónico.
 - **Despliegue.** `netlify.toml` fija el comando de build, la carpeta de publicación, caché de un año para `/assets/*` (archivos con hash) y cabeceras de seguridad básicas.
 - **Pruebas y CI.** GitHub Actions ejecuta chequeo de tipos, pruebas y build en cada push y pull request.
 

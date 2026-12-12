@@ -14,7 +14,11 @@
     </script>
     <title>Catálisis – Agencia de Crecimiento &amp; Innovación</title>
     <meta name="description" content="Aceleramos el crecimiento de marcas con estrategia, contenido, automatización y dashboards para decisiones simples." />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <link rel="canonical" href="https://catalisis.netlify.app/" />
+    <!-- Resúmenes en texto plano para modelos de lenguaje y agentes (generados en el build). -->
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumen para modelos de lenguaje" />
+    <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Contenido completo en Markdown" />
     <meta name="theme-color" content="#4B13EF" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
@@ -29,43 +33,7 @@
         [style*="opacity"] { opacity: 1 !important; transform: none !important; }
       </style>
     </noscript>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Organization",
-            "@id": "https://catalisis.netlify.app/#organization",
-            "name": "Catálisis",
-            "url": "https://catalisis.netlify.app/",
-            "logo": "https://catalisis.netlify.app/logotipo.svg",
-            "description": "Agencia de crecimiento e innovación para marcas con propósito: estrategia, contenido, automatización y dashboards.",
-            "founder": { "@id": "https://catalisis.netlify.app/#isvara" },
-            "sameAs": ["https://www.linkedin.com/in/isvara-rojas-romero-53a20a298/"]
-          },
-          {
-            "@type": "Person",
-            "@id": "https://catalisis.netlify.app/#isvara",
-            "name": "Isvara Rojas Romero",
-            "jobTitle": "Digital Product Designer & Growth Engineer",
-            "worksFor": { "@id": "https://catalisis.netlify.app/#organization" },
-            "url": "https://github.com/Isvara1999",
-            "sameAs": [
-              "https://www.linkedin.com/in/isvara-rojas-romero-53a20a298/",
-              "https://github.com/Isvara1999"
-            ]
-          },
-          {
-            "@type": "WebSite",
-            "@id": "https://catalisis.netlify.app/#website",
-            "url": "https://catalisis.netlify.app/",
-            "name": "Catálisis",
-            "inLanguage": "es",
-            "publisher": { "@id": "https://catalisis.netlify.app/#organization" }
-          }
-        ]
-      }
-    </script>
+    <!--JSON_LD-->
   </head>
   <body>
     <div id="root"></div>

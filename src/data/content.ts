@@ -55,6 +55,24 @@ export interface TeamArea {
   borderClass: string;
 }
 
+export const SITE = {
+  url: 'https://catalisis.netlify.app',
+  name: 'Catálisis',
+  description:
+    'Agencia de crecimiento e innovación para marcas con propósito: estrategia, contenido, automatización y dashboards para tomar decisiones simples.',
+  founder: 'Isvara Rojas Romero',
+  founderRole: 'Digital Product Designer & Growth Engineer',
+} as const;
+
+export const HERO_DESCRIPTION =
+  'Somos el partner estratégico que tu negocio necesita. Diseñamos ecosistemas de marketing digital (Growth), embudos de conversión y plataformas web orientadas a la rentabilidad, la sostenibilidad y el crecimiento a largo plazo.';
+
+export const ABOUT_INTRO =
+  'En Catálisis, la tecnología es el medio, no el fin. Construimos sistemas digitales eficientes, automatizados y basados en datos, asegurando que cada línea de código y cada estrategia de marketing sumen al crecimiento regenerativo de tu negocio.';
+
+export const FOUNDER_BIO =
+  'Con formación en Ingeniería en Innovación y Ambiental, Isvara fusiona el pensamiento sistémico con más de 10 años de experiencia digital. Lidera la estrategia de Catálisis, integrando diseño, automatización y marketing para escalar negocios B2B y B2C con impacto regenerativo.';
+
 export const HERO_STATS = [
   '+10 PROYECTOS ESCALADOS',
   '+1M VISTAS ORGÁNICAS',

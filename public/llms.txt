@@ -2,12 +2,19 @@
 
 > Agencia de crecimiento e innovación para marcas con propósito: estrategia, contenido, automatización y dashboards para tomar decisiones simples. Fundadora: Isvara Rojas Romero.
 
-## Sitio
+Sitio en español. Las cifras de resultados que aparecen en el sitio las reporta la propia agencia y no se han verificado de forma independiente.
 
-- [Landing de Catálisis](https://catalisis.netlify.app/): servicios, proceso, casos de estudio y equipo, en español.
+## Contenido
+
+- [Contenido completo en Markdown](https://catalisis.netlify.app/llms-full.txt): servicios, proceso, casos de estudio, equipo y contacto, en un solo documento.
+- [Landing de Catálisis](https://catalisis.netlify.app/): la página original.
 
 ## Código y autoría
 
-- [Código fuente de la landing](https://github.com/Isvara1999/catalisis-landing): React 19, TypeScript, Vite y Tailwind CSS 4, con pruebas y CI.
+- [Código fuente de la landing](https://github.com/Isvara1999/catalisis-landing): React 19, TypeScript, Vite y Tailwind CSS 4, con prerender, pruebas y CI.
 - [Perfil de GitHub de Isvara Rojas Romero](https://github.com/Isvara1999)
 - [LinkedIn](https://www.linkedin.com/in/isvara-rojas-romero-53a20a298/)
+
+## Contacto
+
+- [Agendar una llamada estratégica por WhatsApp](https://wa.link/1n1xti)

@@ -5,7 +5,7 @@ export default function Footer() {
         {/* El año se calcula al construir y al cargar; suppressHydrationWarning evita el aviso si difieren. */}
         <p suppressHydrationWarning>
           &copy; {new Date().getFullYear()} Catalisis. Todos los derechos reservados. | Diseñado con{' '}
-          <span className="text-brand font-bold">propósito</span>.
+          <span className="text-accent font-bold">propósito</span>.
         </p>
       </div>
     </footer>
